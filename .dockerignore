@@ -1,0 +1,11 @@
+node_modules
+npm-debug.log
+Dockerfile
+.dockerignore
+.git
+.gitignore
+*.swp
+*.swo
+*.log
+data/history.json
+.DS_Store

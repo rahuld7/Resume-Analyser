@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 7h10v10H7V7Z" stroke="white" stroke-width="2"/>
+            <path d="M9 11h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 14h4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Premium ATS Resume Optimizer</h1>
+          <p>Optimization history + exports</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="navLink" href="/app">Optimizer</a>
+        <a class="navLink active" href="/history">History</a>
+      </nav>
+    </header>
+
+    <section class="resultsPage">
+      <div class="section">
+        <h4>Optimization History</h4>
+        <div class="smallNote">Saved locally on this device (JSON).</div>
+      </div>
+
+      <div class="historyGrid">
+        <% if (!history || history.length === 0) { %>
+          <div class="emptyState">
+            No runs yet. Go to <a href="/app">Optimizer</a> and click <b>Optimize</b>.
+          </div>
+        <% } else { %>
+          <% history.forEach((item) => { %>
+            <div class="historyCard">
+              <div class="historyTop">
+                <div class="meta">
+                  <div class="row"><span class="label">Date</span><span class="value"><%= new Date(item.createdAt).toLocaleString() %></span></div>
+                  <div class="row"><span class="label">Level</span><span class="value"><%= item.level %></span></div>
+                  <div class="row"><span class="label">Optimized resume</span><span class="value"><%= item.generateOptimized ? 'Yes' : 'No' %></span></div>
+                </div>
+              </div>
+
+              <div class="hr"></div>
+
+              <div class="scores">
+                <div class="scoreLine">
+                  <span class="label">Before</span>
+                  <span class="value mono"><%= item.result?.beforeScore?.total ?? 0 %>/100</span>
+                </div>
+                <div class="scoreLine">
+                  <span class="label">After</span>
+                  <span class="value mono"><%= item.result?.afterScore?.total ?? (item.result?.optimizedResumeText ? item.result.afterScore?.total : '—') %>/100</span>
+                </div>
+              </div>
+
+              <div class="keywords">
+                <div class="smallNote">
+                  Matched: <%= (item.result?.keywordAnalysis?.matched || []).slice(0,6).join(', ') || '—' %>
+                </div>
+              </div>
+
+              <div class="btnRow">
+                <a class="btn ghost" href="/download/<%= item.id %>">Download</a>
+                <button class="btn ghost" type="button"
+                  onclick="copyRun({
+                    resume: <%- JSON.stringify(item.resumeText || '') %>,
+                    jd: <%- JSON.stringify(item.jdText || '') %>
+                  })">Copy Inputs</button>
+              </div>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function copyRun(payload){
+      const text = `RESUME:\\n${payload.resume}\\n\\nJOB DESCRIPTION:\\n${payload.jd}`;
+      navigator.clipboard.writeText(text).then(()=>{
+        alert('Copied resume + JD to clipboard.');
+      }).catch(()=>{
+        alert('Copy failed. Your browser may block clipboard access.');
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= title %></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 7h10v10H7V7Z" stroke="white" stroke-width="2"/>
+            <path d="M9 11h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 14h4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Premium ATS Resume Optimizer</h1>
+          <p>Paste → Score (0–100) → Precise fixes</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="navLink" href="/app">Optimizer</a>
+        <a class="navLink" href="/history">History</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="heroCard">
+        <div class="headline">
+          <h2>Resume → Job Description alignment, quantified.</h2>
+          <p class="sub">
+            This full-stack app computes an ATS-style match score, flags missing keywords/skills, and can generate an ATS-friendly optimized resume
+            (structure + stronger, metrics-ready phrasing; <b>no fabrication</b>).
+          </p>
+          <div class="chips">
+            <span class="chip">Keyword match</span>
+            <span class="chip">Skills alignment</span>
+            <span class="chip">ATS readability</span>
+            <span class="chip">Optimized output</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heroCard">
+        <div class="controls">
+          <div class="field">
+            <label>Generate optimized resume</label>
+            <div class="seg" role="group" aria-label="generate">
+              <button id="genYes" class="active" type="button">Yes</button>
+              <button id="genNo" class="" type="button">No</button>
+            </div>
+            <div class="hint">
+              When set to <b>No</b>, the app will still show the score + analysis but the optimized resume output is marked as not generated.
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Experience level</label>
+            <select id="level">
+              <option value="fresher">Fresher</option>
+              <option value="mid" selected>Mid</option>
+              <option value="senior">Senior</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Target job title (optional)</label>
+            <input id="jobTitle" type="text" placeholder="e.g., Data Analyst" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <label class="panelLabel">RESUME</label>
+        <div class="fileRow" style="margin-bottom:10px;">
+          <input
+            id="resumeFile"
+            type="file"
+            accept=".pdf,.docx"
+            aria-label="Upload resume as PDF or DOCX"
+          />
+          <div class="smallNote" style="margin-top:6px;">
+            Upload PDF/DOCX (text will be extracted automatically). You can also paste text below.
+          </div>
+        </div>
+        <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+      </div>
+
+      <div class="panel">
+        <label class="panelLabel">JOB DESCRIPTION (paste text)</label>
+        <textarea id="jd" placeholder="Paste the job description here..."></textarea>
+      </div>
+    </section>
+
+    <section class="actions">
+      <div class="left">
+        <span class="status" id="status">
+          <span class="spinner" id="spinner"></span>
+          <span>Ready. Paste inputs and click <b>Optimize</b>.</span>
+        </span>
+      </div>
+
+      <div class="right">
+        <button class="btn ghost" id="clearBtn" type="button">Clear</button>
+        <button class="btn primary" id="optBtn" type="button">
+          <span class="btnIcon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l3.2 6.6L22 12l-6.8 3.4L12 22l-3.2-6.6L2 12l6.8-3.4L12 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Optimize
+        </button>
+      </div>
+    </section>
+
+    <section id="output" class="output" style="display:none">
+      <div class="twoCols">
+        <div>
+          <div class="scoreCard">
+            <div class="scoreTop">
+              <div class="meter" id="meter" style="--deg:0deg"><span id="scoreNum">0</span></div>
+              <div class="scoreMeta">
+                <h3>ATS MATCH SCORE</h3>
+                <div class="conf" id="conf">Confidence Level: —</div>
+                <div class="brief" id="brief">Brief explanation will appear here.</div>
+              </div>
+            </div>
+            <div class="badges" id="badges"></div>
+            <div class="smallNote">
+              Score formula: <span class="mono">Keyword (40%)</span> • <span class="mono">Skills (25%)</span> • <span class="mono">Experience (20%)</span> • <span class="mono">ATS formatting (15%)</span>
+            </div>
+          </div>
+
+          <div class="section">
+            <h4>KEYWORD ANALYSIS</h4>
+            <div id="kwBlock" class="list"></div>
+          </div>
+
+          <div class="section">
+            <h4>SKILL GAP ANALYSIS</h4>
+            <div id="skillBlock" class="list"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section">
+            <h4>EXPERIENCE & IMPACT ANALYSIS</h4>
+            <div id="expBlock" class="list"></div>
+          </div>
+
+          <div class="section">
+            <h4>ATS & FORMATTING REVIEW</h4>
+            <div id="fmtBlock" class="list"></div>
+          </div>
+
+          <div class="section">
+            <h4>ACTIONABLE IMPROVEMENTS</h4>
+            <div id="actBlock" class="list"></div>
+          </div>
+
+          <div class="section" id="optBlock" style="display:none">
+            <h4>OPTIMIZED RESUME</h4>
+            <div class="optNote" id="optNote"></div>
+            <pre id="optPre"></pre>
+          </div>
+
+          <div class="section" id="finalScore" style="display:none">
+            <h4>FINAL SCORE AFTER OPTIMIZATION</h4>
+            <div id="finalBlock" class="list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

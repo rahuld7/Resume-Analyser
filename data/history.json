@@ -1,0 +1,149 @@
+[
+  {
+    "id": "1781470699908-63dc54a3f8b4",
+    "createdAt": "2026-06-14T20:58:19.907Z",
+    "level": "mid",
+    "generateOptimized": true,
+    "resumeText": "RAHUL DONDAPATI\n\nHyderabad | +91-7090006768 | rahuld2904@gmail.com | https://www.linkedin.com/in/rahuld47\n\nProfessional Summary:\n\nAzure-focused DevOps Engineer (AZ-400, CKAD) with 4+ years of experience designing, automating, and optimizing cloud-native infrastructure on Microsoft Azure. Expertise in building scalable CI/CD pipelines, managing Kubernetes (AKS) environments, and implementing Infrastructure as Code using Terraform. Proven ability to reduce cloud costs by up to 30% through strategic optimization, while enhancing deployment speed, reliability.\n\nTechnical skills:\n\nCategory\n\nTechnology/Tools\n\nOperating System\n\nWindows, Linux (Ubuntu, CentOS)\n\nCloud Platforms\n\n Microsoft Azure (VMs, VNet, Storage Accounts, Key Vault, App\n\n Service, AKS, Functions, SQL DB, Service Bus, \n\n Application Gateway, Log Analytics)\n\n Amazon Web `Services – EC2, S3, IAM, CloudWatch\n\nCI/CD Tools & Version Control\n\nAzure DevOps Pipelines, Git, GitHub, Azure Repos\n\nInfrastructure as Code\n\nTerraform\n\nContainerization &\n\nOrchestration\n\nDocker, Kubernetes, AKS (Azure Kubernetes Service), Helm Charts\n\nMonitoring & Logging\n\nAzure Monitor, Log Analytics, Application Insights, Prometheus, Grafana\n\nSecurity & Networking\n\n Azure AD, Key Vault, Azure VNet, Private Endpoints, NSGs\n\n Application Gateway, Load Balancers\n\nScripting\n\nBash, PowerShell\n\nProfessional Experience:\n\nDevOps Engineer | Pinnacle Reliability, Hyderabad | Apr 2025 – Present\n\nCI/CD Pipeline Optimization: Enhanced Azure DevOps CI/CD pipelines using reusable YAML templates, enabling standardized and efficient deployments across development, QA, and production environments.\n\nSecurity Integration: Integrated Trivy into build pipelines for automated vulnerability and secret scanning of Docker images, ensuring compliance with security best practices.\n\nCost Optimization Initiatives:\n\nAutomated scale-up and scale-down of Azure SQL Elastic Pools based on demand, reducing database costs by an estimated 25%.\n\nImplemented scheduled start/stop of non-production resources (VMs, AKS node pools) using Azure Automation and cron jobs, cutting non-prod environment costs by 30%.\n\nSelf-Hosted Agent Infrastructure: Deployed and managed VM Scale Sets (VMSS) as self-hosted Azure DevOps agents, improving pipeline performance and reducing dependency on Microsoft-hosted agents.\n\nQuality Gates: Introduced a PR validation stage that triggers on pull requests, running builds and tests to catch errors early, preventing faulty code from being merged.\n\nTraceability: Implemented auto-tagging of work items in Azure Boards based on deployment stage (Dev/QA/Prod), enabling easy tracking of PR progress and release visibility.\n\nDatabase Management at Scale: Managed 70+ Azure SQL Databases in non-production and 20+ in production, including backup/restore operations, performance tuning, and proactive monitoring to ensure 99.9% availability.\n\nProactive Monitoring & Alerting: Automated critical email alerts for Service Principal (SPN) expiry and Azure SQL storage capacity thresholds using Azure Monitor and Log Analytics, preventing potential service disruptions.\n\nSecurity & Secrets Management: Ensured secure management of secrets, certificates, and credentials via Azure Key Vault and applied Azure Policy to enforce compliance.\n\nIncident Resolution: Troubleshot and resolved Azure resource issues across App Services, Functions, and Storage Accounts; identified and resolved the potential issues before they impacted production.\n\nHealth Checks & Capacity Planning: Performed routine infrastructure health checks and capacity planning to support platform growth.\n\nKey Project:\n\nNewton Platform – (Azure): A multi-tenant SaaS platform for the oil & gas and manufacturing industries that enables predictive maintenance and risk-based inspection of industrial assets using statistical modeling (Weibull), corrosion prediction (Multipath LVC), and risk assessment standards.\n\nDevOps Engineer | Optimus Information, Noida | Sep 2021 – Jun 2024\n\nCI/CD Pipeline Development: Designed, developed, and maintained CI/CD pipelines in Azure DevOps and Jenkins, resulting in a 40% reduction in deployment time and ensuring reliable releases across Dev, QA, and Production environments.\n\nInfrastructure as Code (IaC): Championed the adoption of Terraform to automate provisioning of Azure infrastructure, including Virtual Networks, Storage Accounts, and Virtual Machines.\n\nKubernetes Container Orchestration: Managed containerized workloads on Azure Kubernetes Service (AKS) , creating deployment manifests and configuring autoscaling to ensure high availability for critical applications.\n\nSecrets & Identity Management: Engineered secure solutions using Azure Key Vault for managing application secrets and enforced role-based access control with Azure Active Directory.\n\nCloud Cost Optimization: Performed regular analysis of Azure resource consumption, implementing auto-scaling and rightsizing strategies that led to a 30% reduction in monthly cloud expenditure.\n\nNetworking & Security: Designed and configured secure Azure networking topologies including Virtual Networks (VNets), subnets, Network Security Groups (NSGs), and Private Endpoints.\n\nDisaster Recovery: Implemented and tested backup and restore strategies for Azure SQL Databases and Virtual Machines, ensuring business continuity.\n\nKey Projects:\n\nNRG Systems – Renewable Energy Intelligence Solutions: Developed CI/CD pipelines in Azure DevOps for .NET applications deployed to Azure Web Apps and Function Apps. Managed Azure Service Bus for inter-application messaging. Provisioned infrastructure using Terraform \n\nLeavitt Machinery – Materials Handling & Fleet Management: Optimized CI/CD pipelines in Azure DevOps for Node.js applications supporting fleet management across North America. Automated infrastructure provisioning using Terraform.\n\nEducation:\n\nB.Tech: Computer Science and Engineering, 2020 ANDHRA UNIVERSITY - Visakhapatnam, India\n\nCertifications:\n\nMicrosoft Certified: Azure Administrator Associate (AZ-104)\n\nMicrosoft Certified: DevOps Engineer Expert (AZ-400)\n\nCertified Kubernetes Application Developer (CKAD)",
+    "jdText": " Key Responsibilities\r\n Design, develop, and maintain Infrastructure as Code (IaC) using Terraform.\r\nBuild and manage CI/CD pipelines for infrastructure and application deployments.\r\nDeploy and manage Azure cloud infrastructure components in enterprise environments.\r\nWork closely with development, operations, and architecture teams for cloud automation initiatives.\r\nImplement reusable Terraform modules and maintain code quality standards.\r\nAutomate infrastructure provisioning, monitoring, and deployment processes.\r\n Manage Azure resources including:\r\n Virtual Networks\r\nApp Services\r\nAzure Functions\r\nStorage Accounts\r\nKey Vaults\r\nAzure SQL",
+    "result": {
+      "beforeScore": {
+        "total": 74,
+        "keywordScore": 26,
+        "skillsScore": 18,
+        "expScore": 20,
+        "fmtScore": 10,
+        "confidence": "Medium",
+        "matched": [
+          "terraform",
+          "build",
+          "ci",
+          "cd",
+          "azure",
+          "automation",
+          "sql",
+          "infrastructure",
+          "key",
+          "code",
+          "cloud",
+          "iac",
+          "using"
+        ],
+        "partially": [],
+        "jdKeywords": [
+          "design",
+          "develop",
+          "maintain",
+          "terraform",
+          "build",
+          "manage",
+          "ci",
+          "cd",
+          "deploy",
+          "azure",
+          "automation",
+          "implement",
+          "sql",
+          "infrastructure",
+          "key",
+          "code",
+          "cloud",
+          "responsibilities",
+          "iac",
+          "using"
+        ],
+        "fmt": {
+          "hasSections": true,
+          "hasBullets": false,
+          "hasNumbers": true,
+          "longSingleBlock": false
+        }
+      },
+      "afterScore": {
+        "total": 72,
+        "keywordScore": 36,
+        "skillsScore": 10,
+        "expScore": 15,
+        "fmtScore": 11,
+        "confidence": "Medium",
+        "matched": [
+          "design",
+          "develop",
+          "maintain",
+          "terraform",
+          "build",
+          "manage",
+          "ci",
+          "cd",
+          "deploy",
+          "azure",
+          "automation",
+          "implement",
+          "sql",
+          "infrastructure",
+          "key",
+          "code",
+          "cloud",
+          "responsibilities"
+        ],
+        "partially": [],
+        "jdKeywords": [
+          "design",
+          "develop",
+          "maintain",
+          "terraform",
+          "build",
+          "manage",
+          "ci",
+          "cd",
+          "deploy",
+          "azure",
+          "automation",
+          "implement",
+          "sql",
+          "infrastructure",
+          "key",
+          "code",
+          "cloud",
+          "responsibilities",
+          "iac",
+          "using"
+        ],
+        "fmt": {
+          "hasSections": true,
+          "hasBullets": true,
+          "hasNumbers": false,
+          "longSingleBlock": false
+        }
+      },
+      "optimizedResumeText": "RAHUL DONDAPATI\nTARGET ROLE · Location · Email · Phone · LinkedIn/GitHub\n\nPROFESSIONAL SUMMARY\nATS-targeted summary (edit with your actual years + domain). TARGET ROLE with experience in design, develop, maintain, terraform, build. Proven ability to analyze requirements, implement solutions, and deliver measurable improvements in performance and quality.\n\nCORE SKILLS\nterraform · build · ci · cd · azure · automation · sql · infrastructure · key · code · cloud · design · develop · maintain · manage · deploy · implement · responsibilities\n\nEXPERIENCE\n[Company Name] — [Job Title] | [MM YYYY] – [MM YYYY]\n- TARGET ROLE contributions aligned to JD keywords: design, develop, maintain, terraform, build, manage (add measurable impact).\n- Delivered projects end-to-end: requirements → implementation → testing → documentation (add metrics).\n- Collaborated with stakeholders and improved performance/quality (add measurable outcomes).\n\n[Company Name] — [Job Title] | [MM YYYY] – [MM YYYY]\n- [Rewrite with strong action verb] (add measurable impact).\n- [Rewrite with strong action verb] (add measurable impact).\n\nPROJECTS (optional but recommended for your level)\n- [Project Name]: design, develop, maintain, terraform, build, manage — impact/result (metrics).\n\nEDUCATION\n[Degree], [School] — [Year]\n\nCERTIFICATIONS (optional)\n- [Cert name] — [Year]\n",
+      "keywordAnalysis": {
+        "matched": [
+          "terraform",
+          "build",
+          "ci",
+          "cd",
+          "azure",
+          "automation",
+          "sql",
+          "infrastructure",
+          "key",
+          "code",
+          "cloud",
+          "iac",
+          "using"
+        ],
+        "partially": [],
+        "missing": [
+          "design",
+          "develop",
+          "maintain",
+          "manage",
+          "deploy",
+          "implement",
+          "responsibilities"
+        ]
+      }
+    }
+  }
+]

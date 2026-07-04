@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Premium ATS Resume Optimizer</title>
+  <style>
+    body{
+      margin:0;
+      font-family:system-ui,Segoe UI,Roboto,Arial;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      background:#070A12;
+      color:#EAF0FF;
+    }
+    .card{
+      max-width:720px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:18px;
+      padding:22px;
+      box-shadow:0 18px 60px rgba(0,0,0,.45);
+    }
+    h1{margin:0 0 10px;font-size:20px}
+    p{margin:0 0 14px;color:rgba(234,240,255,.72);line-height:1.5}
+    a{color:#22D3EE;font-weight:700;text-decoration:none}
+    code{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Premium ATS Resume Optimizer</h1>
+    <p>This project now runs as a full-stack app.</p>
+    <p>
+      Start the server and open:
+      <br/>
+      <a href="/app">/app</a>
+    </p>
+    <p style="margin-top:10px;color:rgba(234,240,255,.55)">
+      If you opened <code>index.html</code> directly, it will only show this redirect page.
+    </p>
+  </div>
+</body>
+</html>
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(124,58,237,.35), transparent 55%),
+        radial-gradient(1000px 700px at 85% 25%, rgba(34,211,238,.25), transparent 55%),
+        radial-gradient(700px 500px at 40% 95%, rgba(124,58,237,.18), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 64px}
+
+    .topbar{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      padding:14px 14px;border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow2);
+      position:sticky;top:14px;z-index:5;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,211,238,.75));
+      box-shadow: 0 18px 40px rgba(124,58,237,.25);
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.22);
+      flex:0 0 auto;
+    }
+    .logo svg{filter: drop-shadow(0 6px 20px rgba(0,0,0,.35));}
+
+    .brand h1{margin:0;font-size:15px;letter-spacing:.2px;line-height:1.1}
+    .brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+
+    .pillrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .pill{
+      display:flex;align-items:center;gap:8px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      padding:8px 10px;border-radius:999px;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    .dot{width:9px;height:9px;border-radius:50%}
+
+    .hero{padding:28px 4px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:start}
+    @media (max-width: 980px){.hero{grid-template-columns:1fr;}}
+
+    .heroCard{
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.04);
+      box-shadow: var(--shadow);
+      padding:18px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute;inset:-2px;
+      background: radial-gradient(700px 220px at 30% 0%, rgba(124,58,237,.22), transparent 60%),
+                  radial-gradient(520px 240px at 90% 10%, rgba(34,211,238,.18), transparent 60%);
+      pointer-events:none;
+    }
+    .heroCard > *{position:relative}
+
+    .headline{display:flex;flex-direction:column;gap:10px}
+    .headline h2{margin:0;font-size:26px;letter-spacing:-.2px}
+    .headline .sub{color:var(--muted);margin:0;line-height:1.5;font-size:14.5px}
+
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 980px){.grid{grid-template-columns:1fr;}}
+
+    .field{display:flex;flex-direction:column;gap:8px}
+    label{font-size:12.5px;color:var(--muted);letter-spacing:.2px}
+    textarea{
+      width:100%;min-height:220px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      padding:12px 12px;
+      outline:none;
+      resize:vertical;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+      font-size:13.5px;
+      line-height:1.45;
+    }
+    textarea:focus{border-color: rgba(34,211,238,.55); box-shadow: 0 0 0 4px rgba(34,211,238,.12), inset 0 0 0 1px rgba(255,255,255,.03)}
+
+    input[type="text"], select{
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      padding:10px 12px;
+      outline:none;
+      font-size:13.5px;
+    }
+    input[type="text"]:focus, select:focus{border-color: rgba(124,58,237,.65); box-shadow: 0 0 0 4px rgba(124,58,237,.12)}
+
+    .controls{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:12px;
+      align-items:end;
+      padding:14px 14px 16px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      border-radius: var(--radius);
+    }
+    @media (max-width:980px){.controls{grid-template-columns:1fr;}}
+
+    .toggleRow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .seg{
+      display:flex;gap:0;border-radius:999px;border:1px solid rgba(255,255,255,.14);
+      overflow:hidden;background: rgba(0,0,0,.18);
+    }
+    .seg button{
+      border:0;background:transparent;color:var(--muted);
+      padding:9px 12px;font-size:13px;cursor:pointer;
+    }
+    .seg button.active{
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(124,58,237,.65), rgba(34,211,238,.35));
+    }
+
+    .btnrow{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+
+    button.primary{
+      border:0;
+      padding:12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(34,211,238,.78));
+      color:white;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 18px 50px rgba(124,58,237,.25);
+      transition: transform .12s ease, filter .12s ease;
+      display:flex;align-items:center;gap:10px;
+    }
+    button.primary:hover{transform: translateY(-1px); filter: brightness(1.05)}
+    button.primary:disabled{opacity:.6;cursor:not-allowed;transform:none;filter:none}
+
+    button.ghost{
+      border:1px solid rgba(255,255,255,.18);
+      padding:12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      font-weight:600;
+      cursor:pointer;
+    }
+
+    .status{
+      display:flex;align-items:center;gap:10px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .spinner{
+      width:18px;height:18px;border-radius:50%;
+      border:2px solid rgba(255,255,255,.25);
+      border-top-color: rgba(34,211,238,.95);
+      animation: spin .9s linear infinite;
+      display:none;
+    }
+    .spinner.show{display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    .results{
+      margin-top:16px;
+      border-radius: var(--radius);
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.035);
+      box-shadow: var(--shadow2);
+      padding:16px;
+    }
+
+    .twoCols{display:grid;grid-template-columns: .9fr 1.1fr;gap:14px}
+    @media (max-width:980px){.twoCols{grid-template-columns:1fr;}}
+
+    .scoreCard{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.2);
+      padding:14px;
+    }
+    .scoreTop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+    .meter{
+      width:96px;height:96px;border-radius:50%;
+      background: conic-gradient(from 180deg, rgba(34,211,238,.95) 0deg, rgba(124,58,237,.95) var(--deg), rgba(255,255,255,.08) var(--deg));
+      display:flex;align-items:center;justify-content:center;
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 0 0 6px rgba(0,0,0,.20);
+      flex:0 0 auto;
+    }
+    .meter span{font-weight:900;font-size:20px;letter-spacing:-.4px}
+    .scoreMeta{display:flex;flex-direction:column;gap:4px}
+    .scoreMeta h3{margin:0;font-size:15px}
+    .scoreMeta .conf{color:var(--muted);font-size:13px}
+    .scoreMeta .brief{color:var(--muted2);font-size:13px;line-height:1.45}
+
+    .tagline{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+    .badge{
+      font-size:12.5px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+    }
+    .badge.good{border-color: rgba(34,197,94,.35); color: rgba(170,255,198,.95); background: rgba(34,197,94,.08)}
+    .badge.warn{border-color: rgba(245,158,11,.35); color: rgba(255,228,178,.95); background: rgba(245,158,11,.08)}
+    .badge.bad{border-color: rgba(239,68,68,.35); color: rgba(255,199,199,.95); background: rgba(239,68,68,.08)}
+
+    .section{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      padding:12px;
+      margin-bottom:12px;
+    }
+
+    .section h4{margin:0 0 8px;font-size:13.5px;color:var(--text);letter-spacing:.2px}
+    .ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.5;font-size:13.5px}
+
+    .mono{font-family: var(--mono)}
+
+    .smallNote{color:var(--muted2);font-size:12.5px;line-height:1.45}
+
+    .optResume{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      padding:12px;
+    }
+
+    pre{
+      margin:0;
+      white-space:pre-wrap;
+      word-break:break-word;
+      color:var(--text);
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      padding:12px;
+      font-family: var(--mono);
+      font-size:12.5px;
+      line-height:1.5;
+    }
+
+    .hr{height:1px;background: rgba(255,255,255,.12);margin:12px 0}
+
+    .kbd{
+      font-family: var(--mono);
+      font-size:12px;
+      padding:3px 7px;border-radius:10px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M7 7h10v10H7V7Z" stroke="white" stroke-width="2"/>
+            <path d="M9 11h6" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <path d="M9 14h4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Premium ATS Resume Optimizer</h1>
+          <p>Upload resume + JD → ATS score + precise fixes</p>
+        </div>
+      </div>
+      <div class="pillrow">
+        <div class="pill"><span class="dot" style="background:rgba(34,211,238,.95)"></span> Keyword match</div>
+        <div class="pill"><span class="dot" style="background:rgba(124,58,237,.95)"></span> Skills alignment</div>
+        <div class="pill"><span class="dot" style="background:rgba(255,255,255,.55)"></span> ATS-friendly output</div>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div class="heroCard">
+        <div class="headline">
+          <h2>Resume → Job Description alignment, quantified.</h2>
+          <p class="sub">
+            Paste your resume and the JD. This app computes a realistic ATS-style score, flags missing critical keywords, and generates a fully rewritten ATS-friendly resume (no fabrication—only structure + stronger, metrics-ready phrasing you can edit).
+          </p>
+          <p class="smallNote">
+            Tip: Use the <span class="kbd">Generate Optimized Resume</span> switch to create the ATS version.
+          </p>
+        </div>
+      </div>
+
+      <div class="heroCard">
+        <div class="controls">
+          <div class="field">
+            <label>Generate optimized resume</label>
+            <div class="seg" role="group" aria-label="generate">
+              <button id="genYes" class="active" type="button">Yes</button>
+              <button id="genNo" type="button">No</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Experience level</label>
+            <select id="level">
+              <option value="fresher">Fresher</option>
+              <option value="mid" selected>Mid</option>
+              <option value="senior">Senior</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Target job title (optional)</label>
+            <input id="jobTitle" type="text" placeholder="e.g., Data Analyst" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label>RESUME (paste text)</label>
+        <textarea id="resume" placeholder="Paste your resume text here..."></textarea>
+      </div>
+      <div class="field">
+        <label>JOB DESCRIPTION (paste text)</label>
+        <textarea id="jd" placeholder="Paste the job description here..."></textarea>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="results" style="padding:14px">
+      <div class="btnrow">
+        <div class="status" id="status">
+          <span class="spinner" id="spinner"></span>
+          <span>Ready. Paste inputs and click <b>Optimize</b>.</span>
+        </div>
+        <div style="flex:1"></div>
+        <button class="ghost" id="clearBtn" type="button">Clear</button>
+        <button class="primary" id="optBtn" type="button">
+          <span style="display:inline-flex;align-items:center;justify-content:center;width:18px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2l3.2 6.6L22 12l-6.8 3.4L12 22l-3.2-6.6L2 12l6.8-3.4L12 2Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          Optimize
+        </button>
+      </div>
+
+      <div class="hr"></div>
+
+      <div id="output" style="display:none">
+        <div class="twoCols">
+          <div>
+            <div class="scoreCard">
+              <div class="scoreTop">
+                <div class="meter" id="meter" style="--deg:0deg"><span id="scoreNum">0</span></div>
+                <div class="scoreMeta">
+                  <h3>### 1. ATS MATCH SCORE</h3>
+                  <div class="conf" id="conf">Confidence Level: —</div>
+                  <div class="brief" id="brief">Brief explanation will appear here.</div>
+                </div>
+              </div>
+              <div class="tagline" id="badges"></div>
+              <div style="margin-top:12px" class="smallNote">
+                Score formula: Keyword (40%) • Skills (25%) • Experience (20%) • ATS formatting (15%)
+              </div>
+            </div>
+
+            <div class="section" style="margin-top:12px">
+              <h4>### 2. KEYWORD ANALYSIS</h4>
+              <div class="ul" id="kwBlock"></div>
+            </div>
+
+            <div class="section">
+              <h4>### 3. SKILL GAP ANALYSIS</h4>
+              <div class="ul" id="skillBlock"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="section">
+              <h4>### 4. EXPERIENCE & IMPACT ANALYSIS</h4>
+              <div id="expBlock" class="ul"></div>
+            </div>
+
+            <div class="section">
+              <h4>### 5. ATS & FORMATTING REVIEW</h4>
+              <div id="fmtBlock" class="ul"></div>
+            </div>
+
+            <div class="section">
+              <h4>### 6. ACTIONABLE IMPROVEMENTS</h4>
+              <div id="actBlock" class="ul"></div>
+            </div>
+
+            <div class="optResume" id="optBlock" style="display:none">
+              <h4 style="margin:0 0 8px">### 7. OPTIMIZED RESUME</h4>
+              <pre id="optPre"></pre>
+            </div>
+
+            <div class="section" style="margin-top:12px" id="finalScore" style="display:none">
+              <h4>### 8. FINAL ATS SCORE AFTER OPTIMIZATION</h4>
+              <div class="ul" id="finalBlock"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px" class="smallNote">
+          Note: This client-side demo uses deterministic heuristics. For production, wire it to your LLM backend for deeper semantic reasoning.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const el = (id)=>document.getElementById(id);
+
+    let generateOptimized = true;
+
+    function setGen(val){
+      generateOptimized = val;
+      el('genYes').classList.toggle('active', val);
+      el('genNo').classList.toggle('active', !val);
+    }
+
+    el('genYes').addEventListener('click', ()=>setGen(true));
+    el('genNo').addEventListener('click', ()=>setGen(false));
+
+    el('clearBtn').addEventListener('click', ()=>{
+      el('resume').value = '';
+      el('jd').value = '';
+      el('output').style.display='none';
+      el('optBlock').style.display='none';
+      el('finalScore').style.display='none';
+    });
+
+    function tokenize(text){
+      return (text||'')
+        .toLowerCase()
+        .replace(/[^a-z0-9+\-\s]/g,' ')
+        .split(/\s+/)
+        .filter(Boolean);
+    }
+
+    function uniq(arr){return [...new Set(arr)];}
+
+    function topN(tokens, n){
+      const freq = new Map();
+      for(const t of tokens){freq.set(t,(freq.get(t)||0)+1)}
+      return [...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0]);
+    }
+
+    function extractKeywords(jdTokens){
+      // Heuristic keyword families: technologies/tools + responsibilities keywords
+      const tech = new Set([
+        'python','java','javascript','typescript','sql','nosql','react','angular','vue','node','django','flask','spring','springboot',
+        'aws','gcp','azure','docker','kubernetes','k8s','terraform','jenkins','github','git','rest','graphql',
+        'pandas','numpy','scikit','sklearn','ml','machine','learning','nlp','computer','vision','tableau','powerbi','excel',
+        'airflow','spark','hadoop','kafka','redis','mongodb','postgres','mysql',
+        'ci','cd','agile','scrum','oauth','sso','saas','etl','elt','data','warehouse','databricks','snowflake'
+      ]);
+      const resp = new Set([
+        'build','develop','implement','design','deploy','maintain','improve','optimize','analyze','analyzing',
+        'collaborate','stakeholder','requirements','roadmap','documentation','testing','test','monitor','own',
+        'optimize','performance','automation','lead','manage','mentoring','support','troubleshoot'
+      ]);
+      const levels = new Set(['fresher','entry','junior','mid','senior','lead','experienced']);
+
+      const keep = [];
+      for(const t of jdTokens){
+        if(tech.has(t) || resp.has(t) || levels.has(t)) keep.push(t);
+      }
+
+      // also pick frequent non-stop words as fallback
+      const commonTechish = topN(jdTokens, 18);
+      const fallback = commonTechish.filter(t=>t.length>=3 && !['the','and','for','with','that','this','from','will','you','are','our','your'].includes(t));
+
+      return uniq([...keep, ...fallback]).slice(0,50);
+    }
+
+    function scoreATS(resumeText, jdText, level, fmtHeuristicBoost){
+      const rTok = tokenize(resumeText);
+      const jTok = tokenize(jdText);
+
+      const jdKeywords = extractKeywords(jTok);
+      const resumeSet = new Set(rTok);
+
+      let matched = [];
+      let partially = [];
+      for(const k of jdKeywords){
+        if(resumeSet.has(k)) matched.push(k);
+        else{
+          // partial: same stem-ish by removing trailing s/ing/ed
+          const stem = k.replace(/(ing|ed|s)$/,'');
+          if(stem && resumeSet.has(stem)) partially.push(k);
+        }
+      }
+
+      const keywordCoverage = jdKeywords.length ? matched.length / jdKeywords.length : 0;
+      const keywordScore = Math.round(keywordCoverage * 40);
+
+      // Skills alignment: look for clusters (data/ML/web/cloud/devops) present
+      const clusters = [
+        {name:'Data & Analytics', keys:['sql','excel','tableau','powerbi','pandas','numpy','etl','warehouse','snowflake','databricks']},
+        {name:'ML/NLP', keys:['machine','learning','ml','nlp','sklearn','scikit','computer','vision']},
+        {name:'Web Development', keys:['react','angular','vue','node','javascript','typescript','rest','graphql']},
+        {name:'Cloud/DevOps', keys:['aws','gcp','azure','docker','kubernetes','terraform','jenkins','ci','cd','kafka']},
+      ];
+
+      let best = {name:'', ratio:0};
+      for(const c of clusters){
+        const hits = c.keys.filter(k=>resumeSet.has(k)).length;
+        const ratio = c.keys.length ? hits / c.keys.length : 0;
+        if(ratio>best.ratio) best={name:c.name, ratio};
+      }
+      const skillsScore = Math.round(best.ratio * 25);
+
+      // Experience relevance: heuristic by level words and leadership/responsibility verbs
+      const expSignals = jTok.filter(t=>['fresher','junior','entry','mid','senior','lead','experienced'].includes(t));
+      const rLower = (resumeText||'').toLowerCase();
+      let hasLevelWord = false;
+      if(level==='fresher') hasLevelWord = /(fresher|entry|junior)/.test(rLower);
+      if(level==='mid') hasLevelWord = /(mid|3\+|4\+|experienced)/.test(rLower);
+      if(level==='senior') hasLevelWord = /(senior|lead|manager|10\+|8\+)/.test(rLower);
+
+      const responsibilityHits = ['analyze','design','implement','build','deploy','own','manage','lead','optimize','automate','collaborate']
+        .filter(v=>rLower.includes(v)).length;
+      const expBase = Math.min(1, (responsibilityHits/6));
+      const expLevelBoost = hasLevelWord ? 0.25 : 0;
+      const expScore = Math.round((expBase*0.75 + expLevelBoost) * 20);
+
+      // Formatting & clarity: basic checks
+      const fmt = {
+        hasSections: /summary|experience|projects|skills|education|certifications/i.test(resumeText),
+        hasBullets: /\n[-•]/.test(resumeText) || /\u2022/.test(resumeText),
+        hasNumbers: /\d+%|\$|\d+\+|\d+\s?(ms|sec|s|users|requests|latency|improvement|reduction)/i.test(resumeText),
+        longSingleBlock: resumeText.split(/\n/).filter(l=>l.trim()).length<6
+      };
+      let fmtRatio = 0;
+      fmtRatio += fmt.hasSections ? 0.4 : 0;
+      fmtRatio += fmt.hasBullets ? 0.35 : 0;
+      fmtRatio += fmt.hasNumbers ? 0.25 : 0;
+      if(fmt.longSingleBlock) fmtRatio -= 0.15;
+      fmtRatio = Math.max(0, Math.min(1, fmtRatio));
+      const fmtScore = Math.round(fmtRatio * 15) + (fmtHeuristicBoost||0);
+
+      const total = Math.max(0, Math.min(100, keywordScore + skillsScore + expScore + fmtScore));
+
+      // Confidence level heuristic
+      const confidence = (jdKeywords.length<10 || keywordCoverage<0.1) ? 'Low' : ((jdKeywords.length<25) ? 'Medium' : 'High');
+
+      return {
+        total,
+        keywordScore,
+        skillsScore,
+        expScore,
+        fmtScore,
+        confidence,
+        matched,
+        partially,
+        jdKeywords,
+        fmt
+      };
+    }
+
+    function buildKeywordBlock(matched, partially, missing, jdKeywords){
+      const take = (arr)=>arr.slice(0,10);
+      return `\n<ul class="ul">`+
+        `<li><b>✅ Matched Keywords:</b> ${take(matched).join(', ') || '—'}</li>`+
+        `<li><b>⚠️ Partially Matched Keywords:</b> ${take(partially).join(', ') || '—'}</li>`+
+        `<li><b>❌ Missing Critical Keywords:</b> ${take(missing).join(', ') || '—'}</li>`+
+      `</ul>`;
+    }
+
+    function confidenceBadge(score){
+      if(score>=80) return {cls:'good', text:'Strong alignment'};
+      if(score>=55) return {cls:'warn', text:'Moderate alignment'};
+      return {cls:'bad', text:'Needs optimization'};
+    }
+
+    function generateOptimized(resumeText, jdText){
+      // No fabrication: produce structured template with placeholders based on what exists.
+      const rLower = (resumeText||'').toLowerCase();
+      const nameLine = (resumeText.match(/^[A-Z][A-Za-z\s.]{2,}$/m)?.[0] || 'YOUR NAME').trim();
+
+      const titleGuess = (document.getElementById('jobTitle').value || '').trim();
+      const extractedTitle = titleGuess || ((resumeText.match(/(software engineer|data analyst|data scientist|ml engineer|product manager|backend engineer)/i)?.[0]) || 'TARGET ROLE');
+
+      const hasSummary = /summary/i.test(resumeText);
+
+      const jdKeywords = extractKeywords(tokenize(jdText));
+      const top = jdKeywords.slice(0,18);
+
+      const skillsFromResume = [];
+      for(const k of top){
+        if(tokenize(resumeText).includes(k)) skillsFromResume.push(k);
+      }
+      const missingForSkills = top.filter(k=>!skillsFromResume.includes(k));
+
+      const skillsLine = uniq([...skillsFromResume, ...missingForSkills.slice(0,10)]).join(' · ');
+
+      // Experience bullets transform: action + metric placeholders
+      const bullets = (resumeText.split(/\n/).filter(l=>/^\s*[-•]\s+/.test(l)).slice(0,8));
+      const transformed = bullets.length
+        ? bullets.map(b=>b.replace(/^\s*[-•]\s+/,'').trim())
+            .map(t=>{
+              const action = t.match(/^(built|developed|implemented|designed|analyzed|managed|led|optimized|created|improved)/i);
+              const lead = action ? '' : 'Led ';
+              return `- ${lead}${t}${/\d/.test(t)?'':' (e.g., improved by X%, reduced time by Y%)'}`;
+            })
+        : [
+            `- ${extractedTitle} contributions aligned to JD keywords: ${top.slice(0,6).join(', ')} (add measurable impact).`,
+            `- Delivered projects end-to-end: requirements → implementation → testing → documentation (add metrics).`,
+            `- Collaborated with stakeholders and improved performance/quality (add measurable outcomes).`
+          ];
+
+      return (
+`${nameLine}\n`+
+`${extractedTitle} · Location · Email · Phone · LinkedIn/GitHub\n\n`+
+`PROFESSIONAL SUMMARY\n`+
+`ATS-targeted summary (edit with your actual years + domain). ${extractedTitle} with experience in ${top.slice(0,5).join(', ')}. Proven ability to analyze requirements, implement solutions, and deliver measurable improvements in performance and quality.\n\n`+
+`CORE SKILLS\n`+
+`${skillsLine}\n\n`+
+`EXPERIENCE\n`+
+`[Company Name] — [Job Title] | [MM YYYY] – [MM YYYY]\n`+
+`${transformed.join('\n')}\n\n`+
+`[Company Name] — [Job Title] | [MM YYYY] – [MM YYYY]\n`+
+`- [Rewrite with strong action verb] (add measurable impact).\n`+
+`- [Rewrite with strong action verb] (add measurable impact).\n\n`+
+`PROJECTS (optional but recommended for freshers)\n`+
+`- [Project Name]: ${top.slice(0,6).join(', ')} — impact/result (metrics).\n\n`+
+`EDUCATION\n`+
+`[Degree], [School] — [Year]\n\n`+
+`CERTIFICATIONS (optional)\n`+
+`- [Cert name] — [Year]\n`
+      );
+    }
+
+    function estimateFinalScore(before, afterText, jdText, level){
+      const after = scoreATS(afterText, jdText, level, 0);
+      return {before: before.total, after: after.total, delta: after.total-before.total, after};
+    }
+
+    el('optBtn').addEventListener('click', ()=>{
+      const resumeText = el('resume').value;
+      const jdText = el('jd').value;
+      if(!resumeText.trim() || !jdText.trim()){
+        alert('Paste both RESUME and JOB DESCRIPTION text.');
+        return;
+      }
+
+      el('spinner').classList.add('show');
+      el('status').children[1].innerText = 'Analyzing…';
+      el('output').style.display='none';
+
+      setTimeout(()=>{
+        const level = el('level').value;
+
+        const fmtHeuristicBoost = 0;
+        const before = scoreATS(resumeText, jdText, level, fmtHeuristicBoost);
+
+        const missing = before.jdKeywords.filter(k=>!before.matched.includes(k) && !before.partially.includes(k));
+
+        const badge = confidenceBadge(before.total);
+        const deg = Math.round((before.total/100)*360);
+
+        el('meter').style.setProperty('--deg', deg+'deg');
+        el('scoreNum').innerText = before.total;
+        el('conf').innerText = `Confidence Level: ${before.confidence}`;
+
+        el('brief').innerText = `Keyword score ${before.keywordScore}/40, skills ${before.skillsScore}/25, experience ${before.expScore}/20, formatting ${before.fmtScore}/15. Strict matches drive most of the score.`;
+
+        el('badges').innerHTML = '';
+        const b1 = document.createElement('div');
+        b1.className = `badge ${badge.cls}`;
+        b1.textContent = badge.text;
+        el('badges').appendChild(b1);
+
+        el('kwBlock').innerHTML = buildKeywordBlock(before.matched, before.partially, missing, before.jdKeywords);
+
+        // Skill gaps: pick top missing clusters based on jd keywords
+        const missingSkills = missing.slice(0,10);
+        const partialSkills = before.partially.slice(0,8);
+
+        el('skillBlock').innerHTML = `
+          <ul class="ul">
+            <li><b>Missing Skills:</b> ${missingSkills.length?missingSkills.join(', '):'—'}</li>
+            <li><b>Recommended Skills to Add:</b> ${missingSkills.slice(0,6).join(', ')||'—'}</li>
+            <li><b>Priority Skills (must-have for role):</b> ${before.jdKeywords.slice(0,8).join(', ')||'—'}</li>
+          </ul>
+        `;
+
+        // Experience & impact analysis
+        const resumeLower = resumeText.toLowerCase();
+        const weakBullets = [];
+        const rawBullets = resumeText.split(/\n/).filter(l=>/^\s*[-•]\s+/.test(l));
+        for(const b of rawBullets.slice(0,10)){
+          const t = b.replace(/^\s*[-•]\s+/,'').trim();
+          if(!/\d/.test(t) && (t.split(/\s+/).length<10 || !/(built|developed|implemented|designed|analyzed|managed|led|optimized|improved|deployed|automated)/i.test(t))){
+            weakBullets.push(t);
+          }
+        }
+
+        const rewritten = weakBullets.slice(0,4).map(t=>`- Before: ${t}\n  After: [Action verb] ${t.replace(/^\w+/,'')} + add measurable impact (e.g., X% improvement, Y hours saved).`);
+
+        const missingAchievements = [];
+        const candidates = [
+          {k:'automation', hint:'Automated workflow / reduced manual effort', rx:/automation|automated|workflow|manual/i},
+          {k:'performance', hint:'Improved performance/latency/throughput', rx:/performance|latency|throughput|speed/i},
+          {k:'impact', hint:'Delivered measurable business impact', rx:/revenue|cost|retention|conversion|reduced|improved/i},
+        ];
+        for(const c of candidates){
+          if(!c.rx.test(resumeText)) missingAchievements.push(c.hint);
+        }
+
+        el('expBlock').innerHTML = `
+          <ul class="ul">
+            <li><b>Relevant Experience:</b> ${/data|sql|analysis|analysis|model|python|excel/i.test(resumeLower)?'Some direct signals found in your resume for the JD domain.' : 'Limited direct domain signals detected; strengthen JD-aligned keywords and bullets.'}</li>
+            <li><b>Weak Bullet Points (rewrite them with improvements):</b> ${rewritten.length?'<br>'+rewritten.join('<br><br>'):'—'}</li>
+            <li><b>Missing Measurable Achievements:</b> ${missingAchievements.length?missingAchievements.join('; '):'—'}</li>
+          </ul>
+        `;
+
+        // Formatting review
+        const fmt = before.fmt;
+        const issues = [];
+        if(!fmt.hasSections) issues.push('Missing clear ATS sections (Summary, Skills, Experience, Education).');
+        if(!fmt.hasBullets) issues.push('Bullets not detected—use hyphen/• bullets for each accomplishment.');
+        if(!fmt.hasNumbers) issues.push('Few/no metrics detected—add quantified outcomes (%, time, scale).');
+        if(fmt.longSingleBlock) issues.push('Resume appears as one long text block; ATS parses sections best with spacing/bullets.');
+
+        el('fmtBlock').innerHTML = `
+          <ul class="ul">
+            <li><b>ATS readability issues:</b> ${issues.length?issues.join(' '):'None major detected.'}</li>
+            <li><b>Formatting problems:</b> Use consistent headings (ALL CAPS or Title Case) and avoid tables/columns.</li>
+            <li><b>Section improvements:</b> Ensure order: Summary → Core Skills → Experience → Projects (optional) → Education.</li>
+          </ul>
+        `;
+
+        // Actionable improvements
+        const improvements = [];
+        for(const m of missing.slice(0,8)) improvements.push(`Add explicit keyword: <b>${m}</b> in Skills + at least 1 bullet in Experience.`);
+
+        const actionVerbs = ['Built','Developed','Designed','Implemented','Optimized','Automated','Analyzed','Deployed','Improved','Led'];
+        const verbSuggestion = actionVerbs.slice(0,5).join(', ');
+
+        improvements.push('Rewrite bullets to: <Action Verb> + <What> + <How> + <Metric/Outcome>.');
+        improvements.push('Replace vague phrases (responsible for, helped with) with direct outcomes (reduced, improved, delivered).');
+
+        el('actBlock').innerHTML = `
+          <ul class="ul">
+            ${improvements.slice(0,10).map(x=>`<li>${x}</li>`).join('')}
+            <li><b>Strong action verbs to use:</b> ${verbSuggestion}</li>
+            <li><b>Quantification suggestions:</b> Add at least 2 metrics (%, $, time saved, users/records processed, latency, accuracy).</li>
+          </ul>
+        `;
+
+        el('output').style.display='block';
+
+        if(generateOptimized){
+          const optimized = generateOptimized(resumeText, jdText);
+          el('optPre').textContent = optimized;
+          el('optBlock').style.display='block';
+
+          const fin = estimateFinalScore(before, optimized, jdText, level);
+          el('finalBlock').innerHTML = `
+            <ul class="ul">
+              <li><b>New Score:</b> ${fin.after}/100</li>
+              <li><b>Improvement:</b> +${Math.max(0, fin.delta)} points</li>
+              <li><b>What changed to improve score:</b> Added structured sections, expanded Core Skills with JD keywords, and upgraded bullet style with metric placeholders.</li>
+            </ul>
+          `;
+          el('finalScore').style.display='block';
+        } else {
+          el('optBlock').style.display='none';
+          el('finalScore').style.display='none';
+        }
+
+        el('spinner').classList.remove('show');
+        el('status').children[1].innerText = 'Done.';
+      }, 650);
+    });
+
+  </script>
+</body>
+</html>
+
